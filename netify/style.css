@@ -1,0 +1,272 @@
+:root {
+    --terminal-green: #0f0;
+    --terminal-bg: #000;
+    --terminal-glow: 0 0 10px rgba(0, 255, 0, 0.7);
+    --terminal-dim: #004400;
+    --scanline-color: rgba(0, 255, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: var(--terminal-bg);
+    color: var(--terminal-green);
+    overflow: hidden;
+    /* Prevent scroll bars due to matrix canvas */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Matrix Background Canvas */
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.3;
+}
+
+/* Main Container */
+.terminal-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 500px;
+    background: rgba(0, 10, 0, 0.9);
+    border: 1px solid var(--terminal-green);
+    box-shadow: var(--terminal-glow);
+    backdrop-filter: blur(5px);
+    padding: 2px;
+    /* For inner border effect */
+}
+
+/* Header */
+.terminal-header {
+    background: var(--terminal-green);
+    color: var(--terminal-bg);
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--terminal-bg);
+    margin-right: 5px;
+    display: inline-block;
+}
+
+.terminal-title {
+    margin-left: auto;
+}
+
+/* Body */
+.terminal-body {
+    padding: 20px;
+    border-top: 1px solid var(--terminal-green);
+}
+
+/* Boot Sequence Text */
+.boot-sequence p {
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.blink {
+    animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Form Styling */
+#hacker-form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    text-shadow: 0 0 5px var(--terminal-green);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    background: transparent;
+    border: 1px solid var(--terminal-dim);
+    border-left: 3px solid var(--terminal-green);
+    color: var(--terminal-green);
+    padding: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+    background: rgba(0, 255, 0, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2);
+    border-color: var(--terminal-green);
+}
+
+/* Custom Radio Buttons */
+.radio-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.radio-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--terminal-green);
+}
+
+.radio-container input {
+    display: none;
+}
+
+.checkmark {
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--terminal-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.radio-container input:checked~.checkmark::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    background: var(--terminal-green);
+    display: block;
+    box-shadow: var(--terminal-glow);
+}
+
+/* Range Slider */
+.range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    background: var(--terminal-dim);
+    outline: none;
+    margin-top: 10px;
+}
+
+.range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    background: var(--terminal-green);
+    cursor: pointer;
+    box-shadow: var(--terminal-glow);
+}
+
+/* Checkbox */
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--terminal-green);
+    width: 15px;
+    height: 15px;
+}
+
+/* Button */
+.glitch-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid var(--terminal-green);
+    color: var(--terminal-green);
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.glitch-btn:hover {
+    background: var(--terminal-green);
+    color: var(--terminal-bg);
+    box-shadow: var(--terminal-glow);
+}
+
+.glitch-btn .btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-decoration {
+    margin-left: 10px;
+}
+
+/* Status Console */
+#status-console {
+    margin-top: 20px;
+    border-top: 1px dashed var(--terminal-green);
+    padding-top: 10px;
+    font-size: 0.8rem;
+    color: var(--terminal-green);
+}
+
+.hidden {
+    display: none;
+}
+
+/* CRT Scanline Effect (Overlay) */
+body::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+            rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg,
+            rgba(255, 0, 0, 0.06),
+            rgba(0, 255, 0, 0.02),
+            rgba(0, 0, 255, 0.06));
+    z-index: 20;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}

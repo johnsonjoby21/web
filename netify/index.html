@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCESS TERMINAL // SECURE DATA ENTRY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="matrix-bg"></canvas>
+
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <span class="status-dot"></span>
+            <span class="status-dot"></span>
+            <span class="status-dot"></span>
+            <span class="terminal-title">ROOT@SYSTEM:~/SECURE_UPLINK</span>
+        </div>
+
+        <div class="terminal-body">
+            <div class="boot-sequence">
+                <p>> INITIALIZING PROTOCOLS...</p>
+                <p>> ESTABLISHING SECURE CONNECTION...</p>
+                <p>> ENCRYPTION: AES-256 [ENABLED]</p>
+                <p class="blink">> ENTER CREDENTIALS BELOW_</p>
+            </div>
+
+            <form id="hacker-form" action="/.netlify/functions/submit" method="POST">
+                <div class="input-group">
+                    <label for="name">USER.ID [NAME]:</label>
+                    <input type="text" id="name" name="name" placeholder="_" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="email">COMM.LINK [EMAIL]:</label>
+                    <input type="email" id="email" name="email" placeholder="_" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="message">DATA.PACKET [MESSAGE]:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="_" required></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>TRANSMISSION TYPE [FEEDBACK]:</label>
+                    <div class="radio-group">
+                        <label class="radio-container">
+                            <input type="radio" name="feedback_type" value="bug">
+                            <span class="checkmark"></span> SYSTEM_BUG
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="feedback_type" value="feature" checked>
+                            <span class="checkmark"></span> FEATURE_REQ
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="feedback_type" value="general">
+                            <span class="checkmark"></span> GENERAL_INTEL
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="satisfaction">OPTIMIZATION_LEVEL [RATING]: <span id="rating-val">50%</span></label>
+                    <input type="range" id="satisfaction" name="satisfaction" min="0" max="100" value="50"
+                        class="range-slider">
+                </div>
+
+                <div class="input-group checkbox-group">
+                    <input type="checkbox" id="secret" name="secret">
+                    <label for="secret">ENCRYPT_TRANSMISSION [CONFIDENTIAL]</label>
+                </div>
+
+                <button type="submit" id="submit-btn" class="glitch-btn">
+                    <span class="btn-text">INITIATE UPLOAD</span>
+                    <span class="btn-decoration">>></span>
+                </button>
+            </form>
+
+            <div id="status-console" class="hidden">
+                <p>> UPLOADING DATA... <span id="progress">0%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
